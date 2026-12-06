@@ -183,7 +183,7 @@ namespace DroneAutomation
                 string moved = MovedMembers();
                 if (moved.Length > 0)
                 {
-                    Log.Error("[DroneAutomation] switched off: this game build has moved " + moved
+                    TehAon.Compat.GameLog.Error("[DroneAutomation] switched off: this game build has moved " + moved
                             + ". Installed modules do nothing; drones otherwise behave as normal. Get a build for your game version.");
                     return;
                 }
@@ -205,7 +205,7 @@ namespace DroneAutomation
             }
             catch (Exception e)
             {
-                Log.Error("[DroneAutomation] InitMod failed: " + e);
+                TehAon.Compat.GameLog.Error("[DroneAutomation] InitMod failed: " + e);
             }
         }
 

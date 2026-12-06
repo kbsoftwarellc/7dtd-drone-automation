@@ -57,7 +57,7 @@ REPO = HERE.parent
 
 # Every game version this project knows how to order, oldest first. A range in GAME_VERSIONS is
 # expanded across this list, so a new game build has to be added here before it can be claimed.
-KNOWN = ["2.6", "3.0.0", "3.0.1", "3.1", "3.2.0", "3.3.0", "3.4.0"]
+KNOWN = ["2.6", "3.0.0", "3.0.1", "3.1", "3.2.0", "3.3.0", "3.4.0", "3.5.0"]
 
 
 def parse_versions(text):
@@ -215,12 +215,23 @@ def main():
             [sys.executable, str(refcheck), str(dll), str(asm)],
             capture_output=True, text=True,
         )
-        if proc.returncode == 0:
+        out, ok = proc.stdout, proc.returncode == 0
+        # LogLibrary too: 3.5 re-signed Log.Error(string), and every DLL mod died at InitMod while
+        # this gate - which only read Assembly-CSharp - said ok. Same refcheck, other assembly.
+        loglib = asm.with_name("LogLibrary.dll")
+        if loglib.is_file():
+            lp = subprocess.run(
+                [sys.executable, str(refcheck), "--scopes", "LogLibrary", str(dll), str(loglib)],
+                capture_output=True, text=True,
+            )
+            out += lp.stdout
+            ok = ok and lp.returncode == 0
+        if ok:
             print(f"  V{version:<8} ok")
         else:
             broke.append(version)
-            detail = [l.strip() for l in proc.stdout.splitlines() if "missing" in l]
-            print(f"  V{version:<8} BREAKS: {'; '.join(detail) or proc.stdout.strip()}")
+            detail = [l.strip() for l in out.splitlines() if "missing" in l]
+            print(f"  V{version:<8} BREAKS: {'; '.join(detail) or out.strip()}")
 
     if broke:
         oldest = claimed[0]

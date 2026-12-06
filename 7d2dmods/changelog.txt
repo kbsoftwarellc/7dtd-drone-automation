@@ -1,3 +1,7 @@
+0.13.3
+
+- Works on game 3.5 experimental (b10) as well as 3.2 through 3.4. 3.5 changed the game's error-logging call and its add-buff call, which stopped 0.13.2 loading there.
+
 0.13.2
 
 - Auto-Loot debug log, off by default. Add LogContainers="1" to the autoLoot line of `droneautomation.xml` (or your `droneautomation.local.xml`) and the server log gets one line, starting "DroneAutomation Auto-Loot took from", for every container the drone takes from: the block, where it is, who placed it, whether the game marks it as player storage, whose land claim it is in, and what was taken. It is there for reports of the drone emptying a box it should not. Nothing else changes.

@@ -75,7 +75,7 @@ namespace DroneAutomation
                 if (now < lastErrorTick || now - lastErrorTick >= 200UL)
                 {
                     lastErrorTick = now;
-                    Log.Error($"[DroneAutomation][drone {__instance?.entityId}] module tick failed: {e}");
+                    TehAon.Compat.GameLog.Error($"[DroneAutomation][drone {__instance?.entityId}] module tick failed: {e}");
                 }
             }
         }
@@ -333,7 +333,7 @@ namespace DroneAutomation
             string[] names = DroneAutomationMod.ToggleBuffs;
             for (int i = 0; i < names.Length; i++)
             {
-                if (!buffs.HasBuff(names[i])) buffs.AddBuff(names[i]);
+                if (!buffs.HasBuff(names[i])) buffs.AddBuffCompat(names[i]);
             }
         }
 

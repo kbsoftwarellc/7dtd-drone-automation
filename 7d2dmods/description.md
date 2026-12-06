@@ -1,9 +1,11 @@
 **Drone Automation Mods**\
-*A pack of junk-drone modules for 7 Days to Die V3.2.0 through V3.4.0 that automate your chores while the drone follows you.*
+*A pack of junk-drone modules for 7 Days to Die V3.2.0 through V3.5.0 (3.5 experimental b10) that automate your chores while the drone follows you.*
 
 **Description**
 
 Your junk drone already tags along everywhere — so put it to work. This is a pack of installable drone modules that do your grunt work as you explore: looting, salvaging, farming and repairs, all handled by the drone at your side.
+
+[![Join tehAon's Hub on Discord: test fixes before they ship, request mods and features, vote on what I build next, get help with bugs](https://tehaon.github.io/img/discord-banner.png)](https://discord.gg/DYCzCPSvwa)
 
 Each module does the work **as if you did it yourself** — your loot stage, your perks and your tool bonuses all apply, and each target takes about the time it would take you by hand. Nothing is free or instant; the drone just saves you the clicks.
 
@@ -49,7 +51,7 @@ The settings survive relogs and server restarts. They work on a **vanilla client
 
 **Requirements**
 
-- **7 Days to Die V3.2.0 through V3.4.0**
+- **7 Days to Die V3.2.0 through V3.5.0** (3.5 = experimental b10)
 - **Server-side install** — only the server (or single-player host) needs the mod; clients install nothing.
 - **A dedicated server keeps EasyAntiCheat ON** — a dedicated server does not gate mod DLLs on anti-cheat. Clients keep EAC on too. **Single-player and hosted games need EAC off**, because there the server runs inside your own EAC-protected game process.
 - No other mods required. Uses the game's built-in Harmony (The Fun Pimps ship it in *Mods/0_TFP_Harmony*, loaded automatically before every other mod).
@@ -92,8 +94,8 @@ Everything runs server-side through a single Harmony patch on the drone's update
 - Split out of the Loot Vacuum mod, whose placeable storage-vacuum block stays there.
 - **Licence:** MIT
 
-**Bugs, help & updates**\
-Hit a bug or want update news? Post it on the **Bugs** tab here, or join the tehAon modding Discord — the hub for all my 7 Days to Die mods:\
-[**discord.gg/DYCzCPSvwa**](https://discord.gg/DYCzCPSvwa)
+## Join the tehAon Discord
+
+Help test fixes before they go public, request mods or features, vote on what I build next, and get bug help. All free. You can also post bugs here: [**discord.gg/DYCzCPSvwa**](https://discord.gg/DYCzCPSvwa)
 
 By **tehAon** — [more of my 7 Days to Die mods](https://next.nexusmods.com/profile/tehAon) • MIT licensed

@@ -3,7 +3,7 @@
 # tools/sync_shared.py. Each mod ships its own copy because each mod repo must verify itself with
 # no checkout of any other repo present.
 #
-# REFCHECK_VERSION: 2
+# REFCHECK_VERSION: 3
 #!/usr/bin/env python3
 """Prove a compiled mod DLL resolves against a given game build, without running the game.
 
@@ -20,6 +20,12 @@ ItemStack.CanMoveTo) and one in shape alone (3.0.0 turning SelectionCategory.Add
 parameter from Vector3 into Vector3i while keeping all five). The types matter because that is what
 the runtime binds on: a count-only match called AddBox resolved, and AutoMiner shipped a claim on
 three game versions where its mark preview died with MethodNotFound the moment anyone used it.
+
+It also checks every TYPE the mod names, by its whole name, enclosing types included. A type can be
+named only inside a signature, and then no member of it is ever bound: AutoSalvage 0.4.0 read
+`LockManager.pendingClientLocks.Count`, a HashSet<LockEntry>. LockEntry is a type of its own on 3.2
+and is nested in LockManager from 3.3, so every member resolved, this tool said OK, and the method
+threw TypeLoadException on 3.3 and 3.4 the first time it ran.
 
 Where a signature cannot be decoded on either side the parameter count still gates it. This tool may
 fail to report a break, but it must never invent one. Field refs are matched as fields, so a field
@@ -198,6 +204,53 @@ def sig_param_types(b, names):
         return None
 
 
+def type_path(row, parent_of):
+    """`Ns.Outer+Inner`. Unlike full_name(), a nested type and a top-level namesake stay apart."""
+    parts, cur, seen = [], row, set()
+    while cur is not None and id(cur) not in seen:
+        seen.add(id(cur))
+        parts.append(full_name(cur.TypeNamespace, cur.TypeName))
+        cur = parent_of(cur)
+    return "+".join(reversed(parts))
+
+
+def declared_types(t):
+    """Every type an assembly can supply: its own, and those it forwards to another assembly."""
+    outer = {}
+    for nc in (t.NestedClass.rows if t.NestedClass else []):
+        inner, around = getattr(nc.NestedClass, "row", None), getattr(nc.EnclosingClass, "row", None)
+        if inner is not None and around is not None:
+            outer[id(inner)] = around
+    found = {type_path(td, lambda r: outer.get(id(r))) for td in t.TypeDef.rows}
+
+    def forwarded_from(row):
+        up = getattr(row.Implementation, "row", None)
+        return up if type(up).__name__ == "ExportedTypeRow" else None
+
+    for et in (t.ExportedType.rows if t.ExportedType else []):
+        found.add(type_path(et, forwarded_from))
+    return found
+
+
+def named_types(path):
+    """(assembly, type path) for every type the mod names, used or only mentioned in a signature."""
+    t = dnfile.dnPE(path).net.mdtables
+
+    def around(row):
+        up = getattr(row.ResolutionScope, "row", None)
+        return up if type(up).__name__ == "TypeRefRow" else None
+
+    out = set()
+    for tr in (t.TypeRef.rows if t.TypeRef else []):
+        top = tr
+        while around(top) is not None:
+            top = around(top)
+        scope = getattr(top.ResolutionScope, "row", None)
+        if type(scope).__name__ == "AssemblyRefRow":
+            out.add((s(scope.Name), type_path(tr, around)))
+    return out
+
+
 class Target:
     """The members a game assembly actually declares, indexed by type full name."""
 
@@ -205,6 +258,8 @@ class Target:
         self.path = path
         t = dnfile.dnPE(path).net.mdtables
         names = TypeNames(t)
+        self.assembly = s(t.Assembly.rows[0].Name) if t.Assembly and t.Assembly.rows else ""
+        self.types = declared_types(t)
         self.methods = {}   # type full name -> {(name, param count, param type names or None)}
         self.fields = {}    # type full name -> {name}
         self.extends = {}   # type full name -> base type full name, or None
@@ -341,6 +396,7 @@ def main():
 
     mod_path, targets = argv[0], argv[1:]
     refs = mod_references(mod_path, scopes)
+    named = named_types(mod_path)
     print(f"{mod_path}: {len(refs)} external member reference(s) into {', '.join(sorted(scopes))}\n")
     if not refs:
         print("No references found — that is almost certainly a bug in this script, not a clean mod.")
@@ -371,6 +427,10 @@ def main():
                                f"mod binds ({want}); this build has ({got})")
             else:
                 missing.append(f"method/{params} {type_name}::{member}")
+        # Only the types the mod expects in THIS assembly: another assembly's say nothing about it.
+        for assembly, type_name in named:
+            if assembly in scopes and assembly == target.assembly and type_name not in target.types:
+                missing.append(f"type {type_name}")
         print(f"[{'OK ' if not missing else 'FAIL'}] {target_path}")
         for m in sorted(set(missing)):
             print(f"         missing: {m}")

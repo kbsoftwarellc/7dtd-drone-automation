@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.3 — 2026-12-05
+
+- Works on game 3.5 experimental (b10) as well as 3.2 through 3.4. 3.5 changed the game's error-logging call and its add-buff call, which stopped 0.13.2 loading there.
+
 ## 0.13.2 — 2026-11-16
 
 - **Auto-Loot debug log, off by default.** In `droneautomation.xml` (or your
