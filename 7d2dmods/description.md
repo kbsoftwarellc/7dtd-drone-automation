@@ -5,6 +5,8 @@
 
 Your junk drone already tags along everywhere — so put it to work. This is a pack of installable drone modules that do your grunt work as you explore: looting, salvaging, farming and repairs, all handled by the drone at your side.
 
+[![Join tehAon's Hub on Discord: test fixes before they ship, request mods and features, vote on what I build next, get help with bugs](https://tehaon.github.io/img/discord-banner.png)](https://discord.gg/DYCzCPSvwa)
+
 Each module does the work **as if you did it yourself** — your loot stage, your perks and your tool bonuses all apply, and each target takes about the time it would take you by hand. Nothing is free or instant; the drone just saves you the clicks.
 
 Every module is a separate craftable drone attachment, unlocked by a looted schematic (just like the vanilla drone mods), and carries a **Quality 1–6** level that scales its reach and speed. Crafted quality follows your **Robotics** crafting skill — the Q1 baseline below Robotics 80, climbing to Q6 at 100 — and traders sell copies rolled by their own stage, so a high-stage trader can beat what you can build.
@@ -92,8 +94,8 @@ Everything runs server-side through a single Harmony patch on the drone's update
 - Split out of the Loot Vacuum mod, whose placeable storage-vacuum block stays there.
 - **Licence:** MIT
 
-**Bugs, help & updates**\
-Hit a bug or want update news? Post it on the **Bugs** tab here, or join the tehAon modding Discord — the hub for all my 7 Days to Die mods:\
-[**discord.gg/DYCzCPSvwa**](https://discord.gg/DYCzCPSvwa)
+## Join the tehAon Discord
+
+Help test fixes before they go public, request mods or features, vote on what I build next, and get bug help. All free. You can also post bugs here: [**discord.gg/DYCzCPSvwa**](https://discord.gg/DYCzCPSvwa)
 
 By **tehAon** — [more of my 7 Days to Die mods](https://next.nexusmods.com/profile/tehAon) • MIT licensed
