@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.13.4 — 2026-12-12
 
 - **Fixed: Auto-Defense wasted ammo and only hit zombies right in front of it.** With a Stun or Medic
   module also fitted, the game cut the drone gun's shots to that module's reach (2 m or 4 m) while the
