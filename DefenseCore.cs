@@ -7,9 +7,14 @@ namespace DroneAutomation
     /// <summary>Tunables for Auto-Defense, read from mod/droneautomation.xml.</summary>
     public sealed class DefenseSettings
     {
-        /// Engagement range in metres. The drone gun's own MaxDistance is 15, so there's no point
-        /// reaching past it; this is the Q6 ceiling, scaled toward the Q1 floor by LowQualityReach.
+        /// Engagement range in metres, for both picking targets and how far the shots travel (see
+        /// DefenseGunRange). This is the Q6 ceiling, scaled toward the Q1 floor by LowQualityReach; an
+        /// Antenna widens it.
         public float Range = 15f;
+
+        /// Full width of the gun's random spread, in degrees. Vanilla's unused drone gun has 5, which
+        /// misses a standing zombie with more than half its rounds at 15 m. 0 = dead straight.
+        public float SpreadDegrees = 2.5f;
 
         /// Seconds banked per shot - the Q6 (fastest) cadence. Q1 fires LowQualityTimeMult times
         /// slower. Kept low so the "gun" actually rattles rather than plinking once a second.
@@ -54,6 +59,7 @@ namespace DroneAutomation
         public void Clamp()
         {
             if (Range < 0f) Range = 0f;
+            SpreadDegrees = Mathf.Clamp(SpreadDegrees, 0f, 45f);
             if (SecondsPerShot < 0.05f) SecondsPerShot = 0.05f;
             if (MaxCatchupSeconds < 0f) MaxCatchupSeconds = 0f;
             if (MagazineSize < 0) MagazineSize = 0;
@@ -72,9 +78,9 @@ namespace DroneAutomation
     /// server-authoritative hitscan that lands via ItemActionAttack.Hit, credits the kill to the
     /// drone's owner (XP and quests), and spawns the base-game muzzle-flash particle - so an EAC-on
     /// vanilla client sees the drone shoot with nothing installed. The gun reads its base stats
-    /// (5 damage, 3-round burst, 15m, 5-degree spread) straight off the junk drone's entity class, so
-    /// this module supplies none of them; module Quality scales fire rate here (Pacer + QualityScale)
-    /// and per-shot damage via the EntityDamage passive on the item_modifier.
+    /// (5 damage, 3-round burst) straight off the junk drone's entity class. This module supplies its
+    /// range (DefenseGunRange) and spread (SpreadDegrees); module Quality scales fire rate here (Pacer +
+    /// QualityScale), and the EntityDamage passive on the item_modifier adds per-shot damage.
     ///
     /// Target selection follows the drone's own GetNearestEnemyInRange - its revenge target first,
     /// then hostile EntityEnemy only, through its own canAttackTarget (alive, not a sleeping
@@ -130,6 +136,10 @@ namespace DroneAutomation
 
         /// <summary>It fires once it is turned to within this many degrees of the target.</summary>
         private const float FireConeDegrees = 30f;
+
+        /// <summary>Added to how far a shot travels: reach is measured to the target's feet from the
+        /// drone's centre, but the shot goes from its wrist to the target's chest, a little farther.</summary>
+        private const float MuzzleSlack = 2f;
 
         // Reused every search, so FindTarget allocates nothing.
         private readonly List<Entity> nearby = new List<Entity>();
@@ -195,6 +205,9 @@ namespace DroneAutomation
                 w.Init();
                 // No muzzle joint yet (drone model still spawning). Try again next tick.
                 if (w.WeaponJoint == null) return false;
+                float half = settings.SpreadDegrees * 0.5f;
+                w.spreadHorizontal = new Vector2(-half, half);
+                w.spreadVertical = new Vector2(-half, half);
                 weapon = w;
             }
 
@@ -249,7 +262,7 @@ namespace DroneAutomation
             // drive cadence with the Pacer above rather than the weapon's own burst clock, which
             // keeps quality scaling in one place and needs none of the weapon's tick state.
             int before = _drone.AmmoCount;
-            weapon.Fire(target);
+            DefenseGunRange.Fire(weapon, target, Reach(_quality, _boost) + MuzzleSlack);
 
             if (ammo != null)
             {

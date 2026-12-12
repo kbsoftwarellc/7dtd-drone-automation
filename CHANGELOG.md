@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- **Fixed: Auto-Defense wasted ammo and only hit zombies right in front of it.** With a Stun or Medic
+  module also fitted, the game cut the drone gun's shots to that module's reach (2 m or 4 m) while the
+  drone went on firing at zombies up to 15 m away. Its shots now always travel as far as it picks
+  targets, whatever else is fitted. The Stun and Medic modules themselves work as before.
+- **Fixed: an Antenna made Auto-Defense fire at zombies its gun could not reach.** The Antenna now widens
+  the gun's range along with its targeting.
+- **The drone gun is more accurate.** Its spread is half what it was, so fewer rounds miss at range. Set
+  it with `SpreadDegrees` on `autoDefense` in `droneautomation.xml` (5 = as before).
+
 ## 0.13.3 — 2026-12-05
 
 - Works on game 3.5 experimental (b10) as well as 3.2 through 3.4. 3.5 changed the game's error-logging call and its add-buff call, which stopped 0.13.2 loading there.
