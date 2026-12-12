@@ -194,6 +194,7 @@ namespace DroneAutomation
 
                 Harmony harmony = new Harmony(HarmonyId);
                 harmony.PatchAll(Assembly.GetExecutingAssembly());
+                DefenseGunRange.Install(harmony);
 
                 int patched = 0;
                 foreach (var _ in harmony.GetPatchedMethods()) patched++;
@@ -470,6 +471,7 @@ namespace DroneAutomation
             if (_node?.Attributes == null) return;
 
             ReadFloat(_node, "Range", ref _settings.Range);
+            ReadFloat(_node, "SpreadDegrees", ref _settings.SpreadDegrees);
             ReadFloat(_node, "SecondsPerShot", ref _settings.SecondsPerShot);
             ReadFloat(_node, "MaxCatchupSeconds", ref _settings.MaxCatchupSeconds);
             ReadFloat(_node, "LowQualityReach", ref _settings.LowQualityReach);

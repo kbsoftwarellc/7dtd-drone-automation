@@ -186,8 +186,11 @@
 	  parking/near-owner rules above (a sentry is meant to fight even when you're away) and keeps
 	  firing while you have its bag open.
 	  Per-shot damage is set on the module itself (item_modifiers.xml); Quality scales these:
-	    Range               engagement reach in metres. The drone gun tops out at 15m, so past that
-	                        is wasted; this is the Q6 ceiling, scaled down toward Q1 by LowQualityReach.
+	    Range               engagement reach in metres: how far off it picks targets and how far its
+	                        shots travel. This is the Q6 ceiling, scaled down toward Q1 by
+	                        LowQualityReach, and widened by an Antenna.
+	    SpreadDegrees       how far shots scatter, as the full width in degrees. Lower = more accurate.
+	                        5 = the looser gun of versions before this setting; 0 = dead straight.
 	    SecondsPerShot      Q6 (fastest) time banked per shot; Q1 is LowQualityTimeMult times slower.
 	    MaxCatchupSeconds   ceiling on banked shots, so it can't unload a stored burst on the first
 	                        enemy to wander up. Kept small for that reason.
@@ -212,6 +215,7 @@
 	                        were (the AI director never heard the drone gun at all).
 	-->
 	<autoDefense Range="15"
+	             SpreadDegrees="2.5"
 	             SecondsPerShot="0.4"
 	             MaxCatchupSeconds="2"
 	             LowQualityReach="0.6"
