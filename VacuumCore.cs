@@ -285,6 +285,9 @@ namespace DroneAutomation
                 if (te.TryGetSelfOrFeature(out TEFeatureLockable lockable)
                     && lockable.IsLocked() && (_ownerId == null || !lockable.IsUserAllowed(_ownerId))) continue;
 
+                // Safes and the like that take a lockpick: the drone has none, so they wait for the player.
+                if (te.TryGetSelfOrFeature(out TEFeatureLockPickable pickable) && pickable.NeedsLockpicking()) continue;
+
                 if (IsBlockedPosition(_world, _ownerData, pos)) continue;
                 if (!HasFreeSlot(_sink)) break;
 
