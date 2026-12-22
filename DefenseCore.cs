@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using HarmonyLib;
 using UnityEngine;
 
 namespace DroneAutomation
@@ -513,6 +514,42 @@ namespace DroneAutomation
             }
             for (int i = 0; i < stale.Count; i++) fielded.Remove(stale[i]);
             return lines;
+        }
+    }
+
+    /// <summary>
+    /// Keeps the server's count of the rounds in the gun. The magazine is EntityDrone.AmmoCount, part of
+    /// the drone item, and only the server loads and fires it - the owner's client keeps the number it
+    /// got when the drone appeared. It sends its whole copy of the item (sync flag 0x80) every time a
+    /// drone window closes, which put that old number back: rounds loaded since were lost, rounds fired
+    /// since came back. senderId 0 is a drone being loaded from the save, not a client.
+    /// </summary>
+    [HarmonyPatch(typeof(EntityDrone), nameof(EntityDrone.ReadSyncData))]
+    public static class MagazineSyncPatch
+    {
+        public const ushort ItemFlag = 0x80;
+
+        public static void Prefix(EntityDrone __instance, out int __state) =>
+            __state = __instance.OriginalItemValue == null ? 0 : __instance.AmmoCount;
+
+        public static void Postfix(EntityDrone __instance, ushort syncFlags, int senderId, int __state)
+        {
+            if (senderId == 0 || (syncFlags & ItemFlag) == 0) return;
+            if (SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer) __instance.AmmoCount = __state;
+        }
+    }
+
+    /// <summary>
+    /// The other half: a player on a server who picks the drone up makes the item from their own copy, so
+    /// send them the server's just before the pick-up goes through.
+    /// </summary>
+    [HarmonyPatch(typeof(NetPackageEntityCollect), nameof(NetPackageEntityCollect.ProcessPackage))]
+    public static class MagazinePickupPatch
+    {
+        public static void Prefix(NetPackageEntityCollect __instance, World _world)
+        {
+            if (!SingletonMonoBehaviour<ConnectionManager>.Instance.IsServer) return;
+            if (_world?.GetEntity(__instance.entityId) is EntityDrone drone) drone.SendSyncData(MagazineSyncPatch.ItemFlag);
         }
     }
 }
