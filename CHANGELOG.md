@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.13.5 — 2026-12-22
+
+- **Fixed: Auto-Loot could empty your own storage crates in a game hosted by a player.** When the host
+  placed a crate and another player wrote its label, the game stopped marking the crate as player
+  storage, and the drone took everything in it. The drone now leaves alone any container a player
+  placed, crates that already lost that mark included.
+- **Fixed: Auto-Defense lost its loaded rounds on a server.** Every time you closed the drone's storage,
+  the rounds loaded in its gun were thrown away and it loaded a fresh magazine from its bag, up to 92
+  rounds a time. In the other direction, rounds it had already fired could come back. Picking the
+  drone up now also keeps the rounds that are in its gun.
+
 ## 0.13.4 — 2026-12-12
 
 - **Fixed: Auto-Defense wasted ammo and only hit zombies right in front of it.** With a Stun or Medic

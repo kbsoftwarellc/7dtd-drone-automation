@@ -19,6 +19,15 @@ namespace DroneAutomation
         private static readonly HashSet<Vector3i> scanSet = new HashSet<Vector3i>();
 
         /// <summary>
+        /// True for a container a player placed or took over. The game's own player-storage flag is not
+        /// enough: the server sets it when the box is placed, but a player nearby can get the box without
+        /// it, and when that player then labels it, their copy of the flag replaces the server's. Who
+        /// placed the box is not lost that way, so a box with an owner counts whatever the flag says.
+        /// </summary>
+        public static bool IsPlayerStorage(TEFeatureStorage _storage) =>
+            StorageCompat.PlayerStorage(_storage) || _storage.Parent.Owner != null;
+
+        /// <summary>
         /// Collects distinct non-air block positions in a cylinder around <paramref name="_center"/>,
         /// each resolved to its multiblock parent. Only ever called when a module can afford at least
         /// one action, so the scan cost is bounded to roughly once per action, not once per frame.

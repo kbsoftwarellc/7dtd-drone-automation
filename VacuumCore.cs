@@ -279,9 +279,7 @@ namespace DroneAutomation
                 Vector3i pos = te.ToWorldPos();
                 if (!InRange(_center, te.ToWorldCenterPos(), effContainerRadius)) continue;
 
-                // bPlayerStorage is true for anything with an Owner, which covers every
-                // player-placed chest - and the loot vacuum block's own storage.
-                if (StorageCompat.PlayerStorage(loot)) continue;
+                if (DroneWorld.IsPlayerStorage(loot)) continue;
                 if (LockManager.Instance.IsLockedServer(loot)) continue;
 
                 if (te.TryGetSelfOrFeature(out TEFeatureLockable lockable)

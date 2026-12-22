@@ -268,7 +268,7 @@ namespace DroneAutomation
             // was its only implementer on every earlier build.
             if (!te.TryGetSelfOrFeature(out TEFeatureStorage loot)) return false;
 
-            if (StorageCompat.PlayerStorage(loot)) return true;
+            if (DroneWorld.IsPlayerStorage(loot)) return true;
             if (!StorageCompat.Touched(loot)) return true;
             if (!loot.IsEmpty()) return true;
             return false;
