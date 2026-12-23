@@ -193,11 +193,15 @@ namespace DroneAutomation
         /// <summary>
         /// Spends a target's open time. Refuses rather than skipping ahead, so an expensive bag is
         /// not leapfrogged by a cheap container - one pair of hands, one target at a time.
+        ///
+        /// A target may cost more than can ever be banked: a car takes 4 seconds, twice that with a quality 1
+        /// module and three times with the game's Loot Time option at 300%, against a 5 second cap. Such a target
+        /// starts once the bank is full, and the rest is owed before anything else is touched.
         /// </summary>
         private bool TrySpend(float _seconds)
         {
             if (processedThisPass >= MaxTargetsPerTick) { stalled = true; return false; }
-            if (credit < _seconds) { stalled = true; return false; }
+            if (credit < Mathf.Min(_seconds, settings.MaxCatchupSeconds)) { stalled = true; return false; }
 
             credit -= _seconds;
             processedThisPass++;

@@ -1,3 +1,7 @@
+0.14.1
+
+- Fixed: one unopened car could stop Auto-Loot for good. With an Auto-Loot module of quality 4 or lower, or with the game option Loot Time at 150% or more, a car takes longer to open than the drone could wait. It never opened the car, and never picked up anything else while that car was in reach. Cars and other slow containers now take their full time, and the drone goes on after them. Owners with looting perks or an Overclock module, which shorten the time, may not have seen it.
+
 0.14.0
 
 Two changes to how the drone behaves:
