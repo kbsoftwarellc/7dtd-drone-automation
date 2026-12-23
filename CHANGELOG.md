@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.14.0 — 2026-12-22
+## 0.14.0 — 2026-12-23
 
 Two changes to how the drone behaves:
 
