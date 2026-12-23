@@ -17,7 +17,7 @@ Best of all, it is **100% server-side**. Install it on the server (or your singl
 
 **Automation modules** — the drone does the chore:
 
-- **Auto-Loot** — opens zombie loot bags and containers and picks up dropped items into the drone's storage. A mobile Loot Vacuum: bags and dropped items within 15m, block containers within 8m.
+- **Auto-Loot** — opens zombie loot bags and containers and picks up dropped items into the drone's storage. A mobile Loot Vacuum: bags and dropped items within 15m, block containers within 8m. Leaves anything that needs a lockpick (safes, ATMs, police car trunks, locked chests) for you to open.
 - **Auto-Salvage** — wrenches nearby salvageable blocks (cars, sinks, machines) apart one step at a time into the drone's bag. **You choose what it takes:** it starts with nothing picked, and its page in the talk menu lists the kinds of thing it may wrench — vehicles, appliances and electrics, lights, sinks toilets and pipes, furniture decor and signs, emptied containers, everything else. **Unclaimed ground only** — never inside any land claim, so it can't wreck your base or a neighbour's.
 - **Auto-Harvest** — reaps grown crops in **your own land claim** and replants the seed. A plot is only reaped if it can be replanted, so it is never left empty.
 - **Auto-Repair** — repairs damaged blocks in **your own land claim**, paying the repair materials out of the drone's bag. Only repairs a block it can pay for in full.
@@ -45,6 +45,7 @@ The settings survive relogs and server restarts. They work on a **vanilla client
 **Built to be fair and safe:**
 
 - Scope rules are deliberate — the destructive module (Auto-Salvage) stays off claimed ground; Auto-Harvest, Auto-Repair and Auto-Plant only ever act inside *your own* claim.
+- A drone broken down to 1 health stops working until you repair it, then carries on by itself. You can still open its storage while it is broken.
 - Paced off your real action time and capped, so a reload can't burst a backlog of work.
 - Modules stack with each other and with the vanilla cargo mod.
 - Sold by traders and dropped as schematics, rolled by the same loot the vanilla drone mods use.

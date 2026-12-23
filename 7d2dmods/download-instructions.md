@@ -1,6 +1,6 @@
 Download
 
-File: `DroneAutomation_v0.13.5_gameV3.2.0-V3.5.0.zip`\
+File: `DroneAutomation_v0.14.0_gameV3.2.0-V3.5.0.zip`\
 Built and verified for **7 Days to Die V3.2.0, V3.3.0, V3.4.0 and V3.5.0**.
 
 The zip contains one folder, `DroneAutomation`, holding `DroneAutomation.dll`, `ModInfo.xml`, `droneautomation.xml`, a `Config` folder, plus README, CHANGELOG and LICENSE.
@@ -57,7 +57,7 @@ What each module does
 
 **Automation modules** — the drone does the chore, using the drone's own storage:
 
-- **Auto-Loot** — opens zombie loot bags and containers and picks up dropped items. Bags and dropped items within 15m, block containers within 8m. It leaves anything you throw alone — a rock, a molotov, a grenade — while it is in the air, while it is burning or ticking, and for a few seconds after it lands, so a thrown rock still works as a decoy.
+- **Auto-Loot** — opens zombie loot bags and containers and picks up dropped items. Bags and dropped items within 15m, block containers within 8m. It leaves anything you throw alone — a rock, a molotov, a grenade — while it is in the air, while it is burning or ticking, and for a few seconds after it lands, so a thrown rock still works as a decoy. It leaves anything that needs a lockpick (safes, ATMs, police car trunks, locked chests) for you: pick the lock or break it open and the drone loots it like any other container.
 
 - **Auto-Salvage** — wrenches salvageable blocks (cars, sinks, machines) apart one step at a time. **Unclaimed ground only**, never inside anyone's land claim — yours included — and never inside a trader area. Leaves workstations alone by default, and never touches the switches, buttons, relays or pressure plates a POI needs to work.
 
@@ -85,6 +85,8 @@ you again. Auto-Loot always works around the drone itself.
 You still have to be online, but no longer nearby. A *following* drone only works blocks while it is actually with you (25m by default), so a drone left behind won't keep working from across the map.
 
 Auto-Defense ignores all of that on purpose — it fights whether the drone is following or parked, and even while you have its storage open (it fires from its magazine then, and reloads once you close it). A parked drone with Auto-Defense fitted is a stationary turret.
+
+A drone broken down to 1 health does no work at all until you repair it, then its modules start again by themselves. You can still open its storage while it is broken.
 
 Module levels (Quality 1–6)
 
