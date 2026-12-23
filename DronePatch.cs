@@ -88,7 +88,7 @@ namespace DroneAutomation
             ConnectionManager cm = SingletonMonoBehaviour<ConnectionManager>.Instance;
             if (cm == null || !cm.IsServer) return;
 
-            if (__instance == null || __instance.IsDead()) return;
+            if (__instance == null) return;
             if (__instance.bag == null) { Debug(__instance, "no bag"); return; }
 
             ItemValue droneItem = __instance.OriginalItemValue;
@@ -156,6 +156,13 @@ namespace DroneAutomation
             if (autoLoot == null && autoSalvage == null && autoHarvest == null && autoRepair == null && autoPlant == null && autoDefense == null)
             {
                 Debug(__instance, "every installed module is switched off in the drone's talk menu");
+                return;
+            }
+
+            // Broken down: 1 health and smoking until its owner repairs it. IsDead() is never true for a drone.
+            if (__instance.Health <= 1)
+            {
+                Debug(__instance, "broken down, waiting for a repair");
                 return;
             }
 

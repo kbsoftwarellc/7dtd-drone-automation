@@ -1,3 +1,10 @@
+0.14.0
+
+Two changes to how the drone behaves:
+
+- Changed: Auto-Loot leaves anything that needs a lockpick for you. The drone used to empty locked safes without using a lockpick. Now it leaves them shut: safes, ATMs, police car trunks, locked loot chests and locked buried chests. Pick the lock or break it open, and the drone loots what is inside like any other container. If you also use Auto-Salvage, it leaves a locked police car alone until the trunk has been emptied.
+- Changed: a broken drone stops working until you repair it. A drone broken down to 1 health lies smoking on the ground, but its modules used to carry on looting, salvaging, farming, repairing and shooting. Now they all stop. Repair the drone and they start again by themselves. While it is broken you can still open its storage, and everything it carries stays in it.
+
 0.13.5
 
 - Fixed: Auto-Loot could empty your own storage crates in a game hosted by a player. When the host placed a crate and another player wrote its label, the game stopped marking the crate as player storage, and the drone took everything in it. The drone now leaves alone any container a player placed, crates that already lost that mark included.
